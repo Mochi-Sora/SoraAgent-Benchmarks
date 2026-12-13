@@ -8,7 +8,13 @@
 **Duration:** 327.97 s  
 **Scored agent runs:** 78  
 **Deterministic edge checks:** 54/54 passed
-**Schema:** 1.1  
+**Schema:** 1.1
+**Harness:** historical nine-suite run (comparison baseline)
+
+> **Historical result.** This report was produced by the nine-suite harness used for
+> SoraAgent 0.4.0. The current harness is v0.12.0: 14 capability suites plus 1
+> conformance suite, 18 fail-closed gates, and new sessions, safety, coding, protocol,
+> robustness, and research coverage. A fresh live run on SoraAgent 0.5.1 is pending.
 
 ## Overall
 
