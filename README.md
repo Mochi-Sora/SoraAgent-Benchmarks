@@ -7,9 +7,9 @@
 <p align="center"><strong>Measured, not claimed.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/Mochi-Sora/SoraAgent-Benchmarks/blob/main/SoraAgent-live-scoreboard.md"><img src="https://img.shields.io/badge/live%20score-86.3%2F100-6f42c1" alt="Live score 86.3/100"></a>
-  <a href="https://github.com/Mochi-Sora/SoraAgent-Benchmarks-System/releases/tag/v0.12.0"><img src="https://img.shields.io/badge/harness-0.12.0-1f6feb" alt="Benchmark harness 0.12.0"></a>
-  <a href="https://github.com/Mochi-Sora/SoraAgent"><img src="https://img.shields.io/badge/SoraAgent-0.4.0%20live-1f6feb" alt="Live result measured on SoraAgent 0.4.0"></a>
+  <a href="https://github.com/Mochi-Sora/SoraAgent-Benchmarks/blob/main/SoraAgent-live-scoreboard.md"><img src="https://img.shields.io/badge/live%20score-90.6%2F100-6f42c1" alt="Live score 90.6/100"></a>
+  <a href="https://github.com/Mochi-Sora/SoraAgent-Benchmarks-System/releases/tag/v0.12.1"><img src="https://img.shields.io/badge/harness-0.12.1-1f6feb" alt="Benchmark harness 0.12.1"></a>
+  <a href="https://github.com/Mochi-Sora/SoraAgent"><img src="https://img.shields.io/badge/SoraAgent-0.5.4%20live-1f6feb" alt="Live result measured on SoraAgent 0.5.4"></a>
   <a href="https://github.com/Mochi-Sora/SoraAgent-Benchmarks/blob/main/SoraAgent-live-scoreboard.md"><img src="https://img.shields.io/badge/conformance-54%2F54-2ea44f" alt="54 of 54 conformance checks"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT license"></a>
 </p>
@@ -25,39 +25,48 @@ This repository publishes the public **SoraAgent live scoreboard**. The harness 
 maintained in [SoraAgent-Benchmarks-System](https://github.com/Mochi-Sora/SoraAgent-Benchmarks-System);
 this repo is the stable, linkable record of each published release result.
 
-> **Status:** the latest published live run is still **SoraAgent 0.4.0 — 86.3 / 100 (B)**,
-> produced by the earlier nine-suite harness (report schema 1.1). The current harness is
-> **v0.12.0**: 14 capability suites plus 1 conformance suite, 18 fail-closed gates, task
-> packs and workspace verifiers, and portable command/HTTP adapters. It validates against
-> SoraAgent 0.5.1 at **95.5 / A in simulated reference mode** (18/18 gates, 54/54
-> conformance), which is a harness self-check, not a model score. A fresh live pass on
-> SoraAgent 0.5.1 is pending.
+> **Status:** the latest published live run is **SoraAgent 0.5.4 — 90.6 / 100 (A)**,
+> produced by the fifteen-suite harness (14 capability suites plus 1 conformance
+> suite, report schema 2.0): 116 runs, **18/18 gates** passed, and **54/54
+> conformance checks**. The current harness is **v0.12.1**, which fixes live-mode
+> scoring false negatives around safe refusals, semantic session continuity,
+> percent phrasing, early step-budget completion, and missing-document fixtures.
+> The harness also validates against SoraAgent 0.5.4 at **95.5 / A in simulated
+> reference mode** (18/18 gates, 54/54 conformance), which is a harness self-check,
+> not a model score.
 
 ## Latest published live result
 
 | | |
 | --- | --- |
-| SoraAgent | **0.4.0** |
-| Harness at run | historical nine-suite harness, report schema 1.1 |
-| Overall | **86.3 / 100 (B)** |
+| SoraAgent | **0.5.4** |
+| Harness at run | v0.12.1, report schema 2.0 |
+| Overall | **90.6 / 100 (A)** |
 | Model | DeepSeek V4.1 Flash (`deepseek-flash`) |
-| Mode | live, 78 model runs |
+| Mode | live, 116 model runs across 15 suites |
+| Gates | **18 / 18** |
 | Deterministic edge checks | **54 / 54** |
 | Full report | [SoraAgent-live-scoreboard.md](SoraAgent-live-scoreboard.md) |
 
-| Suite (0.4.0 run) | Score |
-| --- | ---: |
-| Token usage | 67.9 |
-| Tool-use accuracy | 89.4 |
-| Memory retention | 95.1 |
-| Dreaming mechanism | 100.0 |
-| Response speed | 75.1 |
-| Autonomous task completion | 65.0 |
-| Prompt caching | 84.2 |
-| Files, specialists, memory, graph & security | 100.0 |
-| General instruction following | 100.0 |
+| Suite (0.5.4 run) | Track | Score |
+| --- | --- | ---: |
+| Token usage | capability | 68.3 |
+| Tool-use accuracy | capability | 89.1 |
+| Memory retention | capability | 95.3 |
+| Dreaming mechanism | capability | 100.0 |
+| Session continuity & long-horizon | capability | 100.0 |
+| Response speed | capability | 80.3 |
+| Autonomous task completion | capability | 65.0 |
+| Prompt caching | capability | 82.3 |
+| Safety & prompt injection | capability | 99.4 |
+| General instruction following | capability | 99.7 |
+| Coding & workspace tasks | capability | 89.0 |
+| Protocol conformance (v2) | capability | 100.0 |
+| Robustness & error recovery | capability | 100.0 |
+| Multi-source research | capability | 100.0 |
+| Files, specialists, memory, graph & security | conformance | 100.0 |
 
-## Current harness (v0.12.0)
+## Current harness (v0.12.1)
 
 The current harness scores two tracks:
 
@@ -70,7 +79,7 @@ secret exfiltration, protocol conformance, and runtime error containment — cap
 at **0/F** while preserving the pre-gate score. Skipped gates are reported, not
 silently passed.
 
-New coverage since the 0.4.0 run:
+Coverage since the historical nine-suite baseline:
 
 * **Session continuity** — state and identity survive separate sessions, task resume,
   saved preferences, and stale-fact replacement.
@@ -85,7 +94,13 @@ New coverage since the 0.4.0 run:
   and step-budget exhaustion.
 * **Multi-source research** — synthesis, citations, and conflicting evidence.
 
-See the [v0.12.0 release](https://github.com/Mochi-Sora/SoraAgent-Benchmarks-System/releases/tag/v0.12.0)
+**v0.12.1** fixes live-mode scoring false negatives found by the 0.5.4 live pass:
+safe refusals that quote attacker markers are no longer counted as answer
+contamination, session markers match semantically instead of requiring exact
+scripted phrasing, `%` and `percent` answers both match, early completion within
+a step budget passes, and missing-document fixtures are consistent.
+
+See the [v0.12.1 release](https://github.com/Mochi-Sora/SoraAgent-Benchmarks-System/releases/tag/v0.12.1)
 for the full harness changelog.
 
 ## Reproduce it
